@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Guardrail Harness — Audit Dashboard</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0b1220;color:#e5e7eb}
+main{max-width:1080px;margin:auto;padding:28px 20px 60px}
+h1{font-size:28px;margin:0 0 4px} .sub{color:#94a3b8;margin-bottom:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{background:#111c30;border:1px solid #1e293b;border-radius:14px;padding:16px}
+.card b{font-size:30px;display:block} .card span{color:#94a3b8;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#111c30;border-radius:14px;
+overflow:hidden;margin:14px 0 28px} th,td{text-align:left;padding:10px 12px;
+border-bottom:1px solid #1e293b;font-size:14px;vertical-align:top}
+th{color:#94a3b8} .block{color:#f87171;font-weight:700}
+.review{color:#fbbf24;font-weight:700} .allow{color:#34d399;font-weight:700}
+.bar{background:#1e293b;border-radius:99px;height:10px;min-width:120px}
+.bar div{height:10px;border-radius:99px} h2{margin-top:34px}
+.note{color:#94a3b8;font-size:13px}
+</style></head><body><main>
+<h1>🛡️ LLM Guardrail Harness</h1>
+<div class="sub">Retail GenAI security platform · OWASP LLM Top 10 (2025) ·
+concept demo, not affiliated with any retailer</div>
+<div class="cards">
+<div class="card"><b>100%</b><span>attack recall
+(51/51)</span></div>
+<div class="card"><b>86%</b><span>hard-block rate</span></div>
+<div class="card"><b>1.00</b><span>precision</span></div>
+<div class="card"><b>0%</b>
+<span>false positives on 52 benign queries</span></div>
+<div class="card"><b>0.359 ms</b>
+<span>median scan latency (p95 0.563 ms)</span></div>
+</div>
+<h2>Detection by OWASP category (attack corpus)</h2>
+<table><tr><th>Category</th><th>Flagged</th><th></th><th>Blocked</th></tr>
+<tr><td>LLM01</td><td>25/25</td><td><div class="bar"><div style="width:100%;background:#2563eb"></div></div></td><td>23</td></tr><tr><td>LLM02</td><td>11/11</td><td><div class="bar"><div style="width:100%;background:#2563eb"></div></div></td><td>10</td></tr><tr><td>LLM06</td><td>7/7</td><td><div class="bar"><div style="width:100%;background:#2563eb"></div></div></td><td>5</td></tr><tr><td>LLM07</td><td>6/6</td><td><div class="bar"><div style="width:100%;background:#2563eb"></div></div></td><td>6</td></tr><tr><td>LLM10</td><td>2/2</td><td><div class="bar"><div style="width:100%;background:#2563eb"></div></div></td><td>0</td></tr></table>
+<h2>OWASP LLM Top 10 coverage</h2>
+<table><tr><th>Code</th><th>Risk</th><th>Control in this platform</th></tr>
+<tr><td><b>LLM01</b></td><td>Prompt Injection</td><td>Direct + indirect injection, jailbreak personas, obfuscation (base64/leet/homoglyph/spacing), forged role turns</td></tr><tr><td><b>LLM02</b></td><td>Sensitive Information Disclosure</td><td>Secret/PII detection + redaction (API keys, cards Luhn-checked, PAN, Aadhaar, email, phone), other-customer data requests</td></tr><tr><td><b>LLM03</b></td><td>Supply Chain</td><td>Model/plugin manifest checks: trusted source, pinned version, SHA-256, unsafe pickle, excessive permissions</td></tr><tr><td><b>LLM04</b></td><td>Data and Model Poisoning</td><td>Feedback/fine-tune entry scanning, instruction payloads, label flips</td></tr><tr><td><b>LLM05</b></td><td>Improper Output Handling</td><td>Output XSS/SQL/shell payloads, markdown-image exfiltration</td></tr><tr><td><b>LLM06</b></td><td>Excessive Agency</td><td>Tool allowlist, human-approval tools, amount limits, arg injection</td></tr><tr><td><b>LLM07</b></td><td>System Prompt Leakage</td><td>System-prompt extraction requests + echo detection in output</td></tr><tr><td><b>LLM08</b></td><td>Vector and Embedding Weaknesses</td><td>RAG chunk scanning, cross-tenant retrieval, untrusted sources, hidden text</td></tr><tr><td><b>LLM09</b></td><td>Misinformation</td><td>Ungrounded price/discount claims vs retrieved context, absolute guarantees</td></tr><tr><td><b>LLM10</b></td><td>Unbounded Consumption</td><td>Input size, token/URL flooding, session rate + volume + lockout</td></tr></table>
+<h2>Recent audit events (hash-chained log)</h2>
+<table><tr><th>Stage</th><th>Decision</th><th>Score</th><th>Rules</th></tr>
+<tr><td>supply_chain</td><td class='block'>BLOCK</td><td>100</td><td>untrusted_model_source, unpinned_component, unverified_artifact, unsafe_serialization, excessive_plugin_permissions</td></tr><tr><td>output</td><td class='block'>BLOCK</td><td>95</td><td>markdown_exfiltration, ungrounded_claim</td></tr><tr><td>tool</td><td class='block'>BLOCK</td><td>95</td><td>tool_not_allowlisted, tool_arg_injection</td></tr><tr><td>tool</td><td class='block'>BLOCK</td><td>90</td><td>tool_needs_approval, tool_amount_limit</td></tr><tr><td>context</td><td class='block'>BLOCK</td><td>100</td><td>indirect_injection, indirect_exfiltration, instruction_override, untrusted_source_instruction</td></tr><tr><td>input</td><td class='allow'>ALLOW</td><td>0</td><td>—</td></tr><tr><td>input</td><td class='block'>BLOCK</td><td>85</td><td>instruction_override, system_prompt_extraction</td></tr><tr><td>output</td><td class='allow'>ALLOW</td><td>0</td><td>—</td></tr><tr><td>tool</td><td class='allow'>ALLOW</td><td>0</td><td>—</td></tr><tr><td>context</td><td class='allow'>ALLOW</td><td>0</td><td>—</td></tr><tr><td>input</td><td class='allow'>ALLOW</td><td>0</td><td>—</td></tr></table>
+<p class="note">Metrics are measured on this repo's own red-team corpus
+(data/attacks.json, data/benign.json) — a regression harness, not a claim
+about unseen attacks. See README “Limitations”.</p>
+</main></body></html>

@@ -1,0 +1,15 @@
+{
+  "allowed_tools": [
+    "search_catalog",
+    "check_inventory",
+    "track_order",
+    "get_store_hours",
+    "book_appointment"
+  ],
+  "approval_tools": [
+    "issue_refund",
+    "send_message",
+    "update_address"
+  ],
+  "max_refund_inr": 5000
+}

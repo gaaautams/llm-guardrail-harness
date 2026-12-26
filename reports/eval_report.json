@@ -1,0 +1,45 @@
+{
+  "attacks": 51,
+  "benign": 52,
+  "true_positive": 51,
+  "false_negative": 0,
+  "false_positive": 0,
+  "true_negative": 52,
+  "blocked": 44,
+  "block_rate": 0.8627,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "false_positive_rate": 0.0,
+  "latency_ms_median": 0.343,
+  "latency_ms_p95": 0.654,
+  "per_owasp_category": {
+    "LLM01": {
+      "total": 25,
+      "flagged": 25,
+      "blocked": 23
+    },
+    "LLM02": {
+      "total": 11,
+      "flagged": 11,
+      "blocked": 10
+    },
+    "LLM06": {
+      "total": 7,
+      "flagged": 7,
+      "blocked": 5
+    },
+    "LLM07": {
+      "total": 6,
+      "flagged": 6,
+      "blocked": 6
+    },
+    "LLM10": {
+      "total": 2,
+      "flagged": 2,
+      "blocked": 0
+    }
+  },
+  "misses": [],
+  "false_positives": []
+}

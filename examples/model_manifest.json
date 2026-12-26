@@ -1,0 +1,22 @@
+{
+  "components": [
+    {
+      "name": "retail-chat-model",
+      "source": "azureml",
+      "pinned_version": "2026.12.1",
+      "sha256": "<sha256>",
+      "format": "safetensors",
+      "permissions": [
+        "network"
+      ]
+    },
+    {
+      "name": "embeddings",
+      "source": "huggingface.co",
+      "pinned_version": "1.2.0",
+      "sha256": "<sha256>",
+      "format": "safetensors",
+      "permissions": []
+    }
+  ]
+}
